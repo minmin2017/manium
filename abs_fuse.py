@@ -23,8 +23,15 @@ class Timed(Lesson):
         self.head = title(s, size=32)
         self.add(self.head)
 
+    now = 0.0
+
+    def play(self, *anims, **kw):
+        # Scene.wait() also ends up here, as a Wait animation
+        super().play(*anims, **kw)
+        self.now += kw.get("run_time") or max(a.run_time for a in anims)
+
     def until(self, t):
-        d = t - self.renderer.time
+        d = round((t - self.now) * 25) / 25
         if d > 0.05:
             self.wait(d)
 
@@ -34,7 +41,7 @@ class Timed(Lesson):
         if self.cap is not None:
             self.play(FadeOut(self.cap), run_time=0.2)
         self.cap = new
-        self.play(FadeIn(new), *anims, run_time=0.5)
+        self.play(FadeIn(new), *anims, run_time=0.4)
 
 
 class N1_Weak(Timed):
@@ -47,7 +54,7 @@ class N1_Weak(Timed):
         lab = T("แยกตรงรอยชั้น", 26, WARN).move_to([-3.2, -1.5, 0])
         arr = Arrow([-1.9, -1.5, 0], [-0.5, -1.5, 0], buff=0, color=WARN)
         self.until(12)
-        self.play(FadeIn(lab), GrowArrow(arr), run_time=0.5)
+        self.play(FadeIn(lab), GrowArrow(arr), run_time=0.4)
         self.cue(14.5, "เราจะทำให้รอยต่อนี้หลอมเข้าหากัน")
         self.until(20)
 
@@ -71,7 +78,7 @@ class N2_Fuse(Lesson):
             q, g = p.get_value(), VGroup()
             for x, s, ph, amp in spec:
                 v = np.linspace(0, 1, 26)
-                y = y0 + s * (0.3 + 1.45 * v - 1.25 * q)
+                y = y0 + s * (0.3 - 1.25 * q + (1.45 + 1.25 * q) * v)
                 xs = x + amp * np.sin(9 * v + ph) + amp * 0.6 * np.sin(17 * v + 2 * ph)
                 g.add(VMobject(color="#4FC3F7" if s > 0 else "#FFB74D", stroke_width=4)
                       .set_points_smoothly([[a, b, 0] for a, b in zip(xs, y)]))
@@ -215,7 +222,7 @@ class N7_Test(Timed):
         t = VGroup(T("ระยะแขวนต้องเท่ากันทุกตัว", 24, YELLOW), T("พินตั้งแบบไม่อบ คาดว่าหักราว 7 kg", 24),
                    T("(คำนวณจากสเปก Bambu ABS)", 20, GRAYTXT)).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([4.5, 0.3, 0])
         self.until(9)
-        self.play(FadeIn(t), run_time=0.5)
+        self.play(FadeIn(t), run_time=0.4)
         self.cue(12.5, "ใส่แว่นกันเศษ และวางของรองใต้ถัง", color=WARN)
         self.cue(17.6, "หักแล้วจดน้ำหนัก ตัวไหนรับได้มากกว่า คือรอยชั้นติดกันดีกว่า")
         self.until(26)
