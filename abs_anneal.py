@@ -36,7 +36,7 @@ class Lesson(SafeScene):
             self.play(FadeOut(self.cap), run_time=0.25)
         self.cap = new
         self.play(FadeIn(new, shift=DOWN * 0.15), *anims, run_time=rt)
-        self.wait(hold)
+        self.wait(hold + 0.9)
 
     def clear_stage(self, keep):
         rest = [m for m in self.mobjects if m not in (keep, self.cap)]
@@ -81,7 +81,10 @@ class ABS_WhyBent(Lesson):
         for c, s, col, up in ((80, "80 อบแนะนำ", OK, 1), (85.5, "84–87 เริ่มแอ่นใต้แรง (HDT)", WARN, 0),
                               (94, "94 ผิวเริ่มยุบ (Vicat)", WARN, 1), (105, "ราว 105 นิ่มเป็นยาง (Tg)", HOT, 0)):
             tick = Line([x(c), 0.55, 0], [x(c), 0.85, 0], color=col, stroke_width=4)
-            marks.add(VGroup(tick, T(s, 21, col).next_to(tick, UP if up else DOWN, buff=0.15)))
+            lab = T(s, 21, col).next_to(tick, UP if up else DOWN, buff=0.15)
+            if c == 94:
+                lab.shift(RIGHT * (x(94) - 0.1 - lab.get_left()[0]))
+            marks.add(VGroup(tick, lab))
         self.play(Create(ax), run_time=0.5)
         self.play(FadeIn(zone), LaggedStart(*[FadeIn(m) for m in marks], lag_ratio=0.5), run_time=2.5)
         ptr = VGroup(Triangle(color=YELLOW, fill_opacity=1).scale(0.14).rotate(PI),
@@ -210,8 +213,8 @@ class ABS_HowToAnneal(Lesson):
 
         self.say("ขั้น 1: ใช้ตู้อบลมร้อนที่คุมอุณหภูมิได้ ไม่ใช้เตาอบอาหารหรือไมโครเวฟ",
                  Create(oven), FadeIn(floor), FadeIn(l_o), hold=2)
-        probe = VGroup(Line([-1.75, 0.5, 0], [-3.2, -0.1, 0], color=YELLOW, stroke_width=4), Dot([-3.2, -0.1, 0], color=YELLOW))
-        l_pr = T("หัววัดข้างชิ้นงาน", 21, YELLOW).move_to([-4.6, 0.4, 0])
+        probe = VGroup(Line([-1.95, 0.5, 0], [-2.4, -1.3, 0], color=YELLOW, stroke_width=4), Dot([-2.4, -1.3, 0], color=YELLOW))
+        l_pr = T("หัววัดข้างชิ้นงาน", 21, YELLOW).move_to([-3.4, 0.3, 0])
         self.say("วางหัววัดอุณหภูมิใกล้ชิ้นงาน เพราะเลขบนหน้าตู้อาจคลาดได้หลายองศา", Create(probe), FadeIn(l_pr))
 
         self.say("ขั้น 2: วางถาดบนเหล็กเรียบ แล้วใส่ทรายแห้งละเอียด", FadeIn(box), FadeIn(sand), hold=1.8)
