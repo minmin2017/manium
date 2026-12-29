@@ -148,7 +148,7 @@ class N4_Pack(Timed):
         self.start("ขั้น 1: ฝังชิ้นในเกลือ")
         self.cue(0.3, "ไล่ความชื้นเกลือก่อน 120 °C 1 ชั่วโมง แล้วปล่อยให้เย็น")
         self.cue(4, "เทเกลือรองก้นหนาราว 3 cm เคาะกล่องให้แน่น เกลี่ยให้เรียบ")
-        dist = T("เว้นห่างกันและห่างผนังราว 1 cm", 23, YELLOW).move_to([0, -2.75, 0])
+        dist = T("เว้นห่างกันและห่างผนังราว 1 cm", 23, YELLOW).move_to([0, -3.55, 0])
         self.cue(9, "วางพินทดสอบนอนราบบนเกลือ (ภาพผ่ากล่องให้เห็นข้างใน)", FadeIn(dist))
         l = VGroup(T("หัววัด", 21, YELLOW).move_to([2.5, 2.28, 0]))
         self.cue(14.5, "ปักหัววัดให้ปลายอยู่ข้างชิ้น นี่คืออุณหภูมิจริงที่ชิ้นได้รับ", FadeOut(dist), FadeIn(l))
@@ -220,7 +220,7 @@ class N7_Test(Timed):
         self.cue(0.3, "จับหัวพินให้แน่น แขวนถังผ่านร่องลิ่มของพิน")
         self.cue(6, "ค่อยๆ เติมน้ำจนพินหัก แล้วชั่งถังพร้อมน้ำ")
         t = VGroup(T("ระยะแขวนต้องเท่ากันทุกตัว", 24, YELLOW), T("พินตั้งแบบไม่อบ คาดว่าหักราว 6 kg", 24),
-                   T("(คำนวณจากสเปก Bambu ABS)", 20, GRAYTXT)).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([4.5, 0.3, 0])
+                   T("(คำนวณจากสเปก Bambu ABS)", 20, GRAYTXT)).arrange(DOWN, buff=0.25, aligned_edge=LEFT).scale(0.92).move_to([4.6, 0.3, 0])
         self.until(9)
         self.play(FadeIn(t), run_time=0.4)
         self.cue(12.5, "ใส่แว่นกันเศษ และวางของรองใต้ถัง", color=WARN)
