@@ -49,7 +49,7 @@ class Lesson(SafeScene):
         old = getattr(self, "head", None)
         if old is not None:
             self.clear_stage(old)
-            self.play(FadeOut(old), FadeOut(self.cap), run_time=0.3)
+            self.play(FadeOut(old), FadeOut(self.cap or VGroup()), run_time=0.3)
             self.cap = None
         self.head = new
         self.play(FadeIn(new, shift=DOWN * 0.2), run_time=0.5)
