@@ -230,7 +230,7 @@ class BendVsTension(SafeScene):
         self.play(FadeIn(strip), FadeIn(dal), FadeIn(yarr), FadeIn(yl), run_time=0.8)
         self.beat("03a_strip", 2.0)
         self.say("ต่อที่ 1: ไกลแกน จึงเค้นมาก  แรงบนแถบ dF จึงมาก (แปรตาม y)", S_C)
-        dal2 = MathTex("dA", r",\,", r"\sigma", r",\,", "dF", font_size=38).move_to(c + RIGHT * 2.75 + UP * ylev)
+        dal2 = MathTex("dA", r",\,", r"\sigma", r",\,", "dF", font_size=38).move_to(c + RIGHT * 2.92 + UP * ylev)
         dal2[2].set_color(S_C)
         marc = Arc(radius=0.55, start_angle=110 * DEGREES, angle=140 * DEGREES,
                    arc_center=c + LEFT * 2.35, color=M_C, stroke_width=6)
